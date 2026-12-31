@@ -70,7 +70,7 @@ Khác với mỹ phẩm hay đồ công nghệ, ngành hoa tươi có **4 đặc
 | **Hoạt động chính (Key Activities)** | Tuyển chọn & bảo quản hoa tươi mỗi ngày; cắm hoa theo chuẩn mẫu; chụp ảnh xác nhận trước khi giao; vận hành nền tảng web & Fanpage. |
 | **Nguồn lực chính (Key Resources)** | Thợ cắm hoa (Florist) tay nghề cao, kho lạnh bảo quản hoa tại TP.HCM, hệ thống Website PWA tích hợp AI & Mascot, Fanpage cộng đồng. |
 | **Giải pháp giá trị (Value Propositions)** | Tặng hoa không lo sai dịp (AI + Mascot tư vấn); cam kết 100% tươi & đúng mẫu nhờ duyệt ảnh thật trước khi giao; thiệp QR giàu cảm xúc, tuyệt đối không lộ giá; hoa cắm nhà giá tốt cuối ngày. |
-| **Quan hệ khách hàng (Customer Relationships)** | Tư vấn tự động 24/7 qua Mascot; nhắc lịch tặng hoa chủ động trước 3 ngày; duyệt ảnh minh bạch từng đơn; chăm sóc hậu mãi & ưu đãi voucher cho khách chia sẻ. |
+| **Quan hệ khách hàng (Customer Relationships)** | Trợ lý 2-trong-1 (Mascot tự động 24/7 + chuyển tiếp Live Chat nhân viên tại điểm chạm thanh toán/duyệt ảnh); nhắc lịch tặng hoa trước 3 ngày; duyệt ảnh minh bạch từng đơn; liên hệ đa kênh (Form/Messenger/Hotline) & voucher tri ân. |
 | **Các kênh phân phối (Channels)** | Cửa hàng trực tiếp tại TP.HCM; Website thương mại điện tử (Mobile-First + PWA); Fanpage Facebook (kéo traffic & UGC); Mã QR trên thiệp đính kèm bó hoa. |
 | **Phân khúc khách hàng (Customer Segments)** | Người mua hoa tặng tại TP.HCM (cá nhân & doanh nghiệp nhỏ); người mua hoa tươi cắm trang trí hằng ngày. |
 | **Cơ cấu chi phí (Cost Structure)** | Nhập hoa tươi & phụ kiện; thuê mặt bằng & kho lạnh; nhân sự thợ cắm hoa & giao nhận nội bộ; chi phí vận hành web/API AI & marketing. |
@@ -85,9 +85,10 @@ Toàn bộ các điểm đổi mới của SaigonBloom được thiết kế bá
 1. **AI Nhận diện hoa qua ảnh (Lead Magnet + Cross-sell):**
    * Cho phép bất kỳ ai tải ảnh một loài hoa lên web để nhận biết tên, ý nghĩa, dịp tặng phù hợp và gợi ý ngay các bó hoa/quà kèm có sẵn tại shop.
    * *Chống lạm dụng & thu thập khách:* Miễn phí 3 lượt/ngày cho khách vãng lai; đăng nhập tài khoản để dùng tiếp → vừa kiểm soát chi phí API, vừa mở rộng tệp khách hàng.
-2. **Mascot Trợ lý chọn hoa theo Ngữ cảnh & Ngân sách (Proactive Guided Selling):**
+2. **Mascot Trợ lý 2-trong-1: Chọn hoa theo Ngữ cảnh & Chuyển tiếp CSKH (Proactive Guided Selling + Live Chat):**
    * Nhân vật ảo tương tác ở góc màn hình, chủ động đề nghị hỗ trợ khi phát hiện khách đang phân vân lướt lâu chưa đặt hàng.
-   * Qua 4 câu hỏi nhanh (15 giây: *Tặng ai – Dịp gì – Ngân sách – Tông màu*), gợi ý Top 3 mẫu chuẩn nhất kèm lời chúc in thiệp → giảm tỷ lệ thoát trang, tăng tỷ lệ chuyển đổi.
+   * **Chế độ tự động (Quiz 15 giây):** Qua 4 câu hỏi (*Tặng ai – Dịp gì – Ngân sách – Tông màu*), gợi ý Top 3 mẫu chuẩn nhất kèm lời chúc in thiệp → giảm tỷ lệ thoát trang, tăng tỷ lệ chuyển đổi.
+   * **Chế độ chuyển tiếp nhân viên (Live Chat):** Cho phép khách chuyển sang chat trực tiếp với nhân viên CSKH có lưu lịch sử hội thoại, đặc biệt gắn nút tắt ngay tại **trang Thanh toán 100%** và **trang Duyệt ảnh hoa thật** (tự động kèm mã đơn) để trấn an và xử lý yêu cầu chỉnh sửa tức thì.
 3. **Thanh toán trước 100% (Mô hình Amazon) + Cam kết 100% chất lượng + Chỉ giao TP.HCM:**
    * Triệt tiêu hoàn toàn rủi ro bom hàng COD trên sản phẩm tươi sống; tối ưu dòng tiền nhập hoa; phù hợp tuyệt đối với đặc thù mua hoa tặng người khác.
    * Hóa giải rào cản "khách ngại trả tiền trước" bằng cơ chế **chụp ảnh bó hoa thật gửi duyệt trước khi giao** và **cam kết đổi mới trong 2h / hoàn tiền 100%** nếu hoa dập, héo hoặc trễ hẹn.
@@ -113,6 +114,7 @@ Người tiêu dùng Việt Nam chủ yếu sử dụng điện thoại và dàn
 * **Facebook Fanpage (Kênh Thu hút & Lan tỏa):** Đăng tải ảnh hoa thật hằng ngày, kiến thức ý nghĩa hoa, thông báo khung giờ Flash Sale cuối ngày, chiến dịch hashtag `#SaigonBloom`. Mọi bài viết và nút CTA *"Đặt hoa ngay"* gắn link trực tiếp tới đúng trang chức năng trên website (khách bấm 1 chạm từ app Facebook, không cần gõ URL).
 * **Website chuẩn Mobile-First + PWA:** Thiết kế tối ưu hoàn toàn cho màn hình điện thoại và hỗ trợ **Progressive Web App (Thêm vào màn hình chính)** giúp khách mở web bằng 1 chạm như ứng dụng di động thực thụ mà không cần cài đặt qua App Store/CH Play.
 * **Điểm chạm Offline-to-Online (O2O):** Mã QR trên thiệp hoa và tại cửa hàng vật lý dẫn thẳng về trang thiệp điện tử, trang nhận voucher và AI quét hoa trên điện thoại.
+* **Kênh liên hệ & CSKH đa điểm chạm trên Website:** Bên cạnh Live Chat 2-trong-1 tích hợp trong Mascot (lưu lịch sử hội thoại theo tài khoản), website cung cấp trang **Liên hệ & Đặt hoa doanh nghiệp (`/contact`)** cho khách gửi yêu cầu số lượng lớn/góp ý, cùng nút gọi nhanh **Hotline** và kết nối trực tiếp **Messenger Fanpage** giúp khép kín trải nghiệm Website ↔ Facebook.
 * **Lý do khách chốt đơn trên Website thay vì nhắn tin Facebook:** Tự động hóa toàn bộ quy trình (tư vấn 15s không phải chờ rep inbox dịp lễ, chọn chính xác khung giờ giao, tạo thiệp QR, thanh toán VietQR tự động xác nhận và theo dõi ảnh hoa thật minh bạch).
 
 ---
