@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-parchment: #FBF7F0;
+    --bg-linen: #F3ECE0;
+    --ink-olive: #2D3A2E;
+    --ink-muted: #666A60;
+    --terracotta: #A64B3C;
+    --ochre: #B38844;
+    --border-paper: #E4D9C7;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    background-color: #FBF7F0;
+    color: #2D3A2E;
+  }
+
+  .font-serif-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Subtle artisanal paper frame */
+.vintage-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E4D9C7;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.vintage-card:hover {
+  border-color: #C9B99F;
+  box-shadow: 0 12px 30px -14px rgba(45, 58, 46, 0.14);
+}

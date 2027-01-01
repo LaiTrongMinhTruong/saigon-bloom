@@ -1,0 +1,18 @@
+{
+  "name": "SaigonBloom — Hoa Tươi TP.HCM",
+  "short_name": "SaigonBloom",
+  "description": "Đặt hoa tươi hỏa tốc TP.HCM — AI nhận diện hoa, duyệt ảnh thật trước khi giao, cam kết chất lượng 100%.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFBF7",
+  "theme_color": "#1B4332",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
