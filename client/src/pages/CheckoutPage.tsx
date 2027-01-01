@@ -113,7 +113,9 @@ export function CheckoutPage() {
       <div className="max-w-lg mx-auto px-4 py-16 text-center space-y-4">
         <div className="bg-white border border-[#E4D9C7] p-8 space-y-4">
           <h1 className="font-serif-display text-3xl text-[#2D3A2E]">Đăng nhập để thanh toán & theo dõi ảnh hoa thật</h1>
-          <p className="text-xs text-[#666A60]">Dùng nút Đăng nhập Khách hàng Demo (1 click) để trải nghiệm ngay.</p>
+          <p className="text-xs text-[#666A60]">
+            Vui lòng đăng nhập hoặc tạo tài khoản để hoàn tất thanh toán 100% và theo dõi ảnh bó hoa cắm thật trước khi giao.
+          </p>
           <Link to="/login" className="inline-block px-6 py-3 rounded-full bg-[#2D3A2E] text-white text-sm font-medium">
             Đi tới trang Đăng nhập
           </Link>

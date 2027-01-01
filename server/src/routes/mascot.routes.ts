@@ -83,11 +83,17 @@ router.post('/recommend', async (req, res) => {
       .sort((a, b) => b.score - a.score)
       .slice(0, 3);
 
-    // Fetch card message suggestions
-    const [msgRows] = await pool.query<RowDataPacket[]>(
-      'SELECT * FROM card_templates_messages WHERE occasion = ? OR recipient_type = ? LIMIT 3',
+    // Fetch card message suggestions — strictly match BOTH occasion AND recipient first!
+    let [msgRows] = await pool.query<RowDataPacket[]>(
+      'SELECT message_text FROM card_templates_messages WHERE occasion = ? AND recipient_type = ? LIMIT 3',
       [occasion || '', recipient || ''],
     );
+    if (msgRows.length === 0 && recipient) {
+      [msgRows] = await pool.query<RowDataPacket[]>(
+        'SELECT message_text FROM card_templates_messages WHERE recipient_type = ? LIMIT 2',
+        [recipient],
+      );
+    }
     const messages =
       msgRows.length > 0
         ? msgRows.map((m) => String(m.message_text))

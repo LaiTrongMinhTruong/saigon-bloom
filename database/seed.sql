@@ -162,7 +162,7 @@ INSERT INTO vouchers (code, user_id, discount_type, discount_value, max_discount
 ('WELCOME10', NULL, 'percent', 10, 80000, 300000, 'system', 0, DATE_ADD(NOW(), INTERVAL 90 DAY)),
 ('SAIGON50K', NULL, 'fixed', 50000, 50000, 500000, 'system', 0, DATE_ADD(NOW(), INTERVAL 90 DAY)),
 ('EARLY10', 1, 'percent', 10, 100000, 350000, 'early_bird', 0, DATE_ADD(NOW(), INTERVAL 60 DAY)),
-('SHARE-DEMO15', 1, 'percent', 15, 100000, 300000, 'social_share', 0, DATE_ADD(NOW(), INTERVAL 30 DAY));
+('SHARE-BLOOM15', 1, 'percent', 15, 100000, 300000, 'social_share', 0, DATE_ADD(NOW(), INTERVAL 30 DAY));
 
 -- 4. Demo Orders
 INSERT INTO orders (
@@ -193,9 +193,9 @@ INSERT INTO order_items (order_id, product_id, product_name, unit_price, quantit
 (1, 13, 'Thiệp Chúc Mừng Mỹ Thuật Ép Kim', 35000, 1),
 (2, 5, 'Giỏ Hoa Tri Ân — Cẩm Chướng & Hồng Kem', 720000, 1);
 
--- 5. Demo Social Share submission (1 pending for Admin demo)
+-- 5. Sample Social Share submission (1 pending for Admin review)
 INSERT INTO social_shares (user_id, order_code, platform, post_url, status) VALUES
-(1, 'SB-2026-0002', 'facebook', 'https://facebook.com/saigonbloom.vn/posts/demo-share-01', 'pending');
+(1, 'SB-2026-0002', 'facebook', 'https://facebook.com/saigonbloom.vn/posts/saigonbloom-01', 'pending');
 
 -- 6. Demo Occasion Reminders
 INSERT INTO occasion_reminders (user_id, title, recipient_type, occasion_date, preferred_tone, note) VALUES
@@ -205,13 +205,20 @@ INSERT INTO occasion_reminders (user_id, title, recipient_type, occasion_date, p
 -- 7. Card Template Messages
 INSERT INTO card_templates_messages (occasion, recipient_type, message_text) VALUES
 ('Sinh nhật', 'Người yêu', 'Chúc mừng sinh nhật người thương! Cảm ơn em đã đến và làm mỗi ngày của anh đều rực rỡ như bó hoa này.'),
+('Sinh nhật', 'Người yêu', 'Tuổi mới luôn dịu dàng, hạnh phúc và mãi rạng rỡ bên anh em nhé. Happy Birthday!'),
 ('Sinh nhật', 'Mẹ', 'Chúc mừng sinh nhật Mẹ yêu! Con cầu mong Mẹ luôn mạnh khỏe, an vui và trẻ mãi bên gia đình mình.'),
+('Sinh nhật', 'Mẹ', 'Mừng ngày sinh của Mẹ — người phụ nữ tuyệt vời nhất đời con. Chúc Mẹ luôn bình an và thật nhiều nụ cười!'),
 ('Sinh nhật', 'Bạn bè', 'Tuổi mới thật nhiều niềm vui, tiền đầy túi, tim đầy tình và lúc nào cũng tươi tắn như hoa nhé!'),
+('Sinh nhật', 'Sếp & Đối tác', 'Kính chúc Anh/Chị tuổi mới sức khỏe dồi dào, vạn sự hanh thông và gặt hái thật nhiều thành công rực rỡ!'),
 ('Tỏ tình–Kỷ niệm', 'Người yêu', 'Mỗi bông hoa ở đây thay lời anh muốn nói: cảm ơn em vì đã luôn đồng hành. Yêu em thật nhiều!'),
+('Tỏ tình–Kỷ niệm', 'Người yêu', 'Chúc mừng kỷ niệm của đôi mình — mong những ngày tháng phía trước vẫn luôn ngọt ngào như thuở ban đầu.'),
 ('Xin lỗi', 'Người yêu', 'Anh biết mình đã sai và làm em buồn. Mong bó hoa nhỏ này thay lời xin lỗi chân thành nhất từ anh.'),
+('Xin lỗi', 'Bạn bè', 'Cho mình gửi lời xin lỗi chân thành nhất. Mong bó hoa nhỏ này mang lại nụ cười cho bạn hôm nay!'),
 ('Khai trương', 'Sếp & Đối tác', 'Kính chúc Quý công ty khai trương hồng phát, vạn sự hanh thông và gặt hái thật nhiều thành công rực rỡ!'),
+('Khai trương', 'Bạn bè', 'Chúc mừng khai trương hồng phát! Chúc tiệm luôn đông khách, buôn may bán đắt mỗi ngày nhé!'),
 ('Cảm ơn', 'Mẹ', 'Cảm ơn Mẹ vì tất cả những hy sinh thầm lặng. Chúc Mẹ mỗi ngày đều ngập tràn bình an và nụ cười.'),
-('Cảm ơn', 'Sếp & Đối tác', 'Xin gửi lời cảm ơn chân thành đến Anh/Chị vì sự hỗ trợ quý báu. Chúc Anh/Chị thật nhiều sức khỏe và thành công!');
+('Cảm ơn', 'Sếp & Đối tác', 'Xin gửi lời cảm ơn chân thành đến Anh/Chị vì sự hỗ trợ quý báu. Chúc Anh/Chị thật nhiều sức khỏe và thành công!'),
+('Cảm ơn', 'Bạn bè', 'Cảm ơn bạn vì đã luôn ở bên khi mình cần. Chúc bạn một ngày thật nhẹ nhàng và tươi vui!');
 
 -- 8. Demo Support Messages (Live Chat)
 INSERT INTO support_messages (user_id, order_code, sender_role, content, is_read) VALUES

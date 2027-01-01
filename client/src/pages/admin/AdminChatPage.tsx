@@ -23,6 +23,12 @@ interface ContactItem {
   created_at: string;
 }
 
+const INQUIRY_LABELS: Record<string, string> = {
+  general: 'Tư vấn chung / Đơn hàng',
+  corporate_bulk: 'Đặt hoa Doanh nghiệp / Sự kiện',
+  feedback: 'Góp ý dịch vụ',
+};
+
 export function AdminChatPage() {
   const [tab, setTab] = useState<'chat' | 'contacts'>('chat');
   const [threads, setThreads] = useState<Thread[]>([]);
@@ -184,7 +190,9 @@ export function AdminChatPage() {
                 <div className="space-y-1 text-xs">
                   <div className="flex items-center gap-2">
                     <strong className="text-sm text-[#2D3A2E]">{c.full_name}</strong>
-                    <span className="px-2 py-0.5 bg-[#F3ECE0] text-[#2D3A2E]">{c.inquiry_type}</span>
+                    <span className="px-2 py-0.5 bg-[#F3ECE0] text-[#2D3A2E]">
+                      {INQUIRY_LABELS[c.inquiry_type] || c.inquiry_type}
+                    </span>
                     <span className={c.status === 'new' ? 'text-[#A64B3C] font-semibold' : 'text-[#5A6B58]'}>
                       {c.status === 'new' ? 'Chưa phản hồi' : 'Đã phản hồi'}
                     </span>

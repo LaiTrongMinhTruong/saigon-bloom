@@ -54,14 +54,6 @@ export function AdminOrdersPage() {
     loadOrders();
   };
 
-  const sendSamplePhoto = async (id: number) => {
-    const res = await api.post(`/admin/orders/${id}/real-photo`, {
-      photo_url: '/images/flowers/hero-main.jpg',
-    });
-    setNotice(res.data.message);
-    loadOrders();
-  };
-
   return (
     <div className="space-y-6">
       <div>
@@ -107,7 +99,7 @@ export function AdminOrdersPage() {
                 <img src={o.real_photo_url} alt="Ảnh hoa thật" className="w-full h-24 object-cover border border-[#E4D9C7]" />
               )}
               <label className="w-full py-2 px-3 bg-[#2D3A2E] hover:bg-[#1E281F] text-white text-xs text-center inline-flex items-center justify-center gap-1.5 cursor-pointer">
-                <Upload className="w-3.5 h-3.5" /> Tải ảnh hoa cắm thật
+                <Upload className="w-3.5 h-3.5" /> Tải ảnh bó hoa cắm thật
                 <input
                   type="file"
                   accept="image/*"
@@ -118,12 +110,6 @@ export function AdminOrdersPage() {
                   }}
                 />
               </label>
-              <button
-                onClick={() => sendSamplePhoto(o.id)}
-                className="text-[11px] text-[#A64B3C] underline cursor-pointer"
-              >
-                Gửi nhanh ảnh mẫu để demo duyệt
-              </button>
             </div>
           </div>
         ))}

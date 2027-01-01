@@ -15,7 +15,9 @@ interface ScanResult {
     occasions: string[];
     colorTone: string;
     cardMessageSuggestion: string;
+    isFlower?: boolean;
     mode: 'gemini' | 'demo_fallback';
+    modelUsed?: string;
   };
   recommendedProducts: Product[];
   recommendedAddons: Product[];
@@ -154,9 +156,9 @@ export function AiScanPage() {
             <p className="text-xs text-[#7A7C70] mt-1 font-light">Hỗ trợ JPG, PNG, WEBP tối đa 8MB</p>
           </label>
 
-          {/* Quick Demo Sample Photos */}
+          {/* Popular Flower Quick Picker */}
           <div className="space-y-2.5 pt-2 border-t border-[#EFE8DC]">
-            <div className="text-xs text-[#666A60] font-medium">Hoặc thử nhanh với ảnh mẫu của tiệm:</div>
+            <div className="text-xs text-[#666A60] font-medium">Hoặc chọn nhanh một loài hoa phổ biến:</div>
             <div className="grid grid-cols-4 gap-2">
               {SAMPLE_FLOWERS.map((s) => (
                 <button

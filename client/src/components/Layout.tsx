@@ -255,7 +255,7 @@ export function Layout({ mascotSlot }: { mascotSlot?: React.ReactNode }) {
           </div>
         </div>
         <div className="border-t border-[#3B4A3C] py-4 text-center text-[11px] text-[#A8A498] tracking-wide">
-          © 2026 SaigonBloom — Đồ án môn Thương mại Điện tử (HCMUTE).
+          © 2026 SaigonBloom Atelier — Hoa Tươi Thủ Công TP. Hồ Chí Minh. Bảo lưu mọi quyền.
         </div>
       </footer>
 

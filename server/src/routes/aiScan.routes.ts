@@ -8,6 +8,7 @@ import { uploadImage } from '../middleware/upload.js';
 
 const router = Router();
 const GUEST_DAILY_LIMIT = 3;
+const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-3-flash-preview'];
 
 interface FlowerAnalysis {
   flowerName: string;
@@ -17,19 +18,21 @@ interface FlowerAnalysis {
   colorTone: string;
   searchKeywords: string[];
   cardMessageSuggestion: string;
+  isFlower?: boolean;
   mode: 'gemini' | 'demo_fallback';
+  modelUsed?: string;
 }
 
 const FALLBACK_PROFILES: Array<{ match: RegExp; data: Omit<FlowerAnalysis, 'mode'> }> = [
   {
-    match: /sun|huong|duong|yellow|vang/i,
+    match: /sunflower|huong.?duong/i,
     data: {
       flowerName: 'Hoa Hướng Dương (Sunflower)',
       scientificName: 'Helianthus annuus',
       meaning: 'Biểu tượng của niềm tin kiên định, khát vọng vươn lên và nguồn năng lượng rực rỡ hướng về phía trước.',
       occasions: ['Sinh nhật', 'Khai trương', 'Cảm ơn'],
       colorTone: 'Vàng rực rỡ',
-      searchKeywords: ['hướng dương', 'cúc tana', 'vàng'],
+      searchKeywords: ['hướng dương', 'cúc tana'],
       cardMessageSuggestion: 'Chúc bạn luôn rực rỡ, vững tin và tỏa sáng theo cách riêng của mình như những đóa hướng dương!',
     },
   },
@@ -41,12 +44,12 @@ const FALLBACK_PROFILES: Array<{ match: RegExp; data: Omit<FlowerAnalysis, 'mode
       meaning: 'Đại diện cho vẻ đẹp thanh lịch, sự thuần khiết và lời tỏ bày chân thành không phô trương.',
       occasions: ['Tỏ tình–Kỷ niệm', 'Xin lỗi', 'Sinh nhật'],
       colorTone: 'Trắng tinh khôi',
-      searchKeywords: ['tulip', 'baby', 'trắng'],
+      searchKeywords: ['tulip', 'baby'],
       cardMessageSuggestion: 'Gửi đến bạn một khởi đầu thật nhẹ nhàng, tinh khôi và trọn vẹn yêu thương.',
     },
   },
   {
-    match: /hydra|tu.?cau|cam.?tu|blue/i,
+    match: /hydrangea|cam.?tu.?cau/i,
     data: {
       flowerName: 'Hoa Cẩm Tú Cầu',
       scientificName: 'Hydrangea macrophylla',
@@ -58,19 +61,19 @@ const FALLBACK_PROFILES: Array<{ match: RegExp; data: Omit<FlowerAnalysis, 'mode
     },
   },
   {
-    match: /orchid|lan/i,
+    match: /orchid|lan.?ho.?diep/i,
     data: {
       flowerName: 'Lan Hồ Điệp',
       scientificName: 'Phalaenopsis',
       meaning: 'Biểu trưng cho sự quý phái, tài lộc dồi dào và sự trân trọng đặc biệt dành cho người nhận.',
       occasions: ['Khai trương', 'Cảm ơn', 'Sinh nhật'],
       colorTone: 'Vàng rực rỡ',
-      searchKeywords: ['lan', 'hồ điệp', 'khai trương'],
+      searchKeywords: ['lan', 'hồ điệp'],
       cardMessageSuggestion: 'Kính chúc Quý anh/chị sức khỏe dồi dào, vạn sự hanh thông và thành công viên mãn!',
     },
   },
   {
-    match: /baby|cloud|trang/i,
+    match: /baby.?breath|gypsophila/i,
     data: {
       flowerName: 'Hoa Baby Trắng (Gypsophila)',
       scientificName: 'Gypsophila paniculata',
@@ -96,12 +99,12 @@ const FALLBACK_PROFILES: Array<{ match: RegExp; data: Omit<FlowerAnalysis, 'mode
 ];
 
 const DEFAULT_FALLBACK: Omit<FlowerAnalysis, 'mode'> = {
-  flowerName: 'Hoa Hồng Đà Lạt',
+  flowerName: 'Hoa Hồng Đỏ Đà Lạt',
   scientificName: 'Rosa hybrida',
-  meaning: 'Biểu tượng bất hủ của tình yêu nồng nàn, sự trân trọng và những cảm xúc chân thành nhất.',
+  meaning: 'Biểu tượng bất hủ của tình yêu nồng nàn, sự chung thủy và những cảm xúc chân thành nhất.',
   occasions: ['Tỏ tình–Kỷ niệm', 'Sinh nhật', 'Cảm ơn'],
   colorTone: 'Đỏ nồng nàn',
-  searchKeywords: ['hồng', 'cát tường', 'mẫu đơn'],
+  searchKeywords: ['hồng đỏ', 'hồng', 'mẫu đơn'],
   cardMessageSuggestion: 'Mỗi cánh hoa thay lời muốn nói: cảm ơn vì đã luôn hiện diện và làm cuộc sống thêm rực rỡ.',
 };
 
@@ -178,45 +181,62 @@ router.post('/', optionalAuth, uploadImage.single('image'), async (req: AuthRequ
     const apiKey = process.env.GEMINI_API_KEY?.trim();
 
     if (apiKey) {
-      try {
-        const genAI = new GoogleGenerativeAI(apiKey);
-        const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
-        const imgBuffer = fs.readFileSync(req.file.path);
-        const prompt = `Bạn là chuyên gia hoa tươi tại cửa hàng SaigonBloom (TP.HCM).
-Hãy phân tích loài hoa trong ảnh và CHỈ trả về JSON hợp lệ (không markdown) theo định dạng:
+      const genAI = new GoogleGenerativeAI(apiKey);
+      const imgBuffer = fs.readFileSync(req.file.path);
+      const base64Img = imgBuffer.toString('base64');
+
+      const prompt = `Bạn là chuyên gia thực vật học & nghệ nhân hoa tươi tại cửa hàng SaigonBloom (TP.HCM).
+Hãy quan sát THẬT KỸ bức ảnh được gửi lên để nhận diện chính xác loài hoa chính và màu sắc thực tế trong ảnh.
+Nếu ảnh KHÔNG phải là hoa/cây hoa, đặt "isFlower": false và giải thích nhẹ nhàng ở trường "meaning".
+Trả về JSON hợp lệ theo cấu trúc chính xác sau:
 {
-  "flowerName": "Tên tiếng Việt của loài hoa",
-  "scientificName": "Tên khoa học",
-  "meaning": "Ý nghĩa sâu sắc trong văn hóa tặng hoa (2 câu ngắn gọn, tinh tế)",
-  "occasions": ["Chọn 1-3 dịp trong: Sinh nhật, Tỏ tình–Kỷ niệm, Xin lỗi, Khai trương, Cảm ơn"],
-  "colorTone": "Chọn 1 tông trong: Đỏ nồng nàn, Hồng pastel, Vàng rực rỡ, Trắng tinh khôi",
-  "searchKeywords": ["2-3 từ khóa tên hoa tiếng Việt để tìm trong kho sản phẩm"],
-  "cardMessageSuggestion": "1 câu chúc ngắn tinh tế in thiệp"
+  "isFlower": true,
+  "flowerName": "Tên tiếng Việt chính xác kèm màu (ví dụ: Hoa Hồng Đỏ, Hoa Hướng Dương, Hoa Tulip Trắng, Hoa Cẩm Tú Cầu Xanh...)",
+  "scientificName": "Tên khoa học chính xác",
+  "meaning": "Ý nghĩa sâu sắc và đúng văn hóa tặng hoa của loài hoa & màu sắc này (2 câu tinh tế, tự nhiên)",
+  "occasions": ["Chọn 1-3 dịp phù hợp nhất từ: Sinh nhật, Tỏ tình–Kỷ niệm, Xin lỗi, Khai trương, Cảm ơn"],
+  "colorTone": "Chọn ĐÚNG 1 tông gần nhất với màu hoa trong ảnh từ: Đỏ nồng nàn, Hồng pastel, Vàng rực rỡ, Trắng tinh khôi",
+  "searchKeywords": ["2-3 từ khóa tên loài hoa tiếng Việt chuẩn để tìm sản phẩm tương ứng, ví dụ: hồng đỏ, hoa hồng"],
+  "cardMessageSuggestion": "1 câu chúc ngắn tinh tế, tự nhiên để in lên thiệp QR tặng kèm loài hoa này"
 }`;
 
-        const result = await model.generateContent([
-          prompt,
-          {
-            inlineData: {
-              data: imgBuffer.toString('base64'),
-              mimeType: req.file.mimetype,
+      for (const modelName of GEMINI_MODELS) {
+        try {
+          const model = genAI.getGenerativeModel({
+            model: modelName,
+            generationConfig: {
+              responseMimeType: 'application/json',
+              temperature: 0.15,
             },
-          },
-        ]);
-        const rawText = result.response.text().replace(/```json|```/g, '').trim();
-        const parsed = JSON.parse(rawText) as Omit<FlowerAnalysis, 'mode'>;
-        if (parsed.flowerName && parsed.meaning) {
-          analysis = { ...parsed, mode: 'gemini' };
+          });
+
+          const result = await model.generateContent([
+            prompt,
+            {
+              inlineData: {
+                data: base64Img,
+                mimeType: req.file.mimetype || 'image/jpeg',
+              },
+            },
+          ]);
+
+          const rawText = result.response.text().replace(/```json|```/g, '').trim();
+          const parsed = JSON.parse(rawText) as Omit<FlowerAnalysis, 'mode'>;
+          if (parsed.flowerName && parsed.meaning) {
+            analysis = { ...parsed, mode: 'gemini', modelUsed: modelName };
+            console.log(`[AI Scan] Thành công với ${modelName}: ${parsed.flowerName} (${parsed.colorTone})`);
+            break;
+          }
+        } catch (aiErr) {
+          console.warn(`[AI Scan] Model ${modelName} lỗi:`, (aiErr as Error).message);
         }
-      } catch (aiErr) {
-        console.warn('[AI Scan] Gemini fallback activated:', (aiErr as Error).message);
       }
     }
 
     if (!analysis) {
       const hint = `${req.file.originalname} ${(req.body?.hint as string) || ''}`;
       const matched = FALLBACK_PROFILES.find((p) => p.match.test(hint));
-      analysis = { ...(matched ? matched.data : DEFAULT_FALLBACK), mode: 'demo_fallback' };
+      analysis = { ...(matched ? matched.data : DEFAULT_FALLBACK), isFlower: true, mode: 'demo_fallback' };
     }
 
     // Log scan
@@ -241,16 +261,28 @@ Hãy phân tích loài hoa trong ảnh và CHỈ trả về JSON hợp lệ (kh�
     }));
 
     const bouquets = allProducts.filter((p) => !p.is_addon);
+    const detectedLower = analysis.flowerName.toLowerCase();
+
     const scored = bouquets
       .map((p) => {
         let score = 0;
-        const haystack = `${p.name} ${p.description} ${p.flower_types.join(' ')} ${p.meaning}`.toLowerCase();
+        const flowerTypesText = p.flower_types.join(' ').toLowerCase();
+        const nameLower = p.name.toLowerCase();
+        const fullHaystack = `${nameLower} ${flowerTypesText} ${p.description.toLowerCase()}`;
+
         for (const kw of analysis!.searchKeywords || []) {
-          if (haystack.includes(kw.toLowerCase())) score += 5;
+          const k = kw.toLowerCase().trim();
+          if (!k) continue;
+          if (flowerTypesText.includes(k) || nameLower.includes(k)) score += 10;
+          else if (fullHaystack.includes(k)) score += 5;
         }
-        if (p.color_tone === analysis!.colorTone) score += 3;
+        // Boost exact species overlap from flowerName
+        for (const ft of p.flower_types) {
+          if (detectedLower.includes(ft.toLowerCase().replace(/^hoa\s+/, ''))) score += 12;
+        }
+        if (p.color_tone === analysis!.colorTone) score += 4;
         for (const occ of analysis!.occasions || []) {
-          if (p.occasions.includes(occ)) score += 2;
+          if (p.occasions.includes(occ)) score += 1;
         }
         return { product: p, score };
       })
@@ -259,7 +291,6 @@ Hãy phân tích loài hoa trong ảnh và CHỈ trả về JSON hợp lệ (kh�
       .map((x) => x.product);
 
     const addons = allProducts.filter((p) => p.is_addon).slice(0, 2);
-
     const remaining = req.user ? null : Math.max(0, GUEST_DAILY_LIMIT - (await getGuestUsedToday(guestId)));
 
     res.json({

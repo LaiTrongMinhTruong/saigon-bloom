@@ -20,7 +20,7 @@ const adminMenu = [
 ];
 
 export function AdminLayout() {
-  const { user, demoLogin } = useAuth();
+  const { user } = useAuth();
 
   if (user?.role !== 'admin') {
     return (
@@ -29,15 +29,15 @@ export function AdminLayout() {
           <div className="text-[11px] uppercase tracking-[0.22em] text-[#B38844] font-semibold">SaigonBloom Atelier</div>
           <h1 className="font-serif-display text-3xl font-semibold text-[#2D3A2E]">Khu vực Quản trị</h1>
           <p className="text-sm text-[#666A60] font-light">
-            Đăng nhập bằng tài khoản Quản trị viên để duyệt ảnh hoa thật, trả lời Live Chat và cấp Voucher.
+            Vui lòng đăng nhập bằng tài khoản Quản trị viên SaigonBloom để quản lý đơn hàng, duyệt ảnh hoa thật và hỗ trợ khách hàng.
           </p>
           <div className="flex flex-col sm:flex-row gap-2 justify-center pt-2">
-            <button
-              onClick={() => demoLogin('admin')}
-              className="px-5 py-2.5 rounded-full bg-[#2D3A2E] text-[#FBF7F0] text-sm font-medium hover:bg-[#1E281F] cursor-pointer"
+            <Link
+              to="/login"
+              className="px-5 py-2.5 rounded-full bg-[#2D3A2E] text-[#FBF7F0] text-sm font-medium hover:bg-[#1E281F]"
             >
-              Đăng nhập Admin Demo (1 click)
-            </button>
+              Đăng nhập Quản trị
+            </Link>
             <Link
               to="/"
               className="px-5 py-2.5 rounded-full border border-[#D8C8AE] text-[#2D3A2E] text-sm font-medium hover:bg-[#F3ECE0]"

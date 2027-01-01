@@ -62,16 +62,19 @@ export function VouchersPage() {
                 <div className="text-[11px] text-[#8E8A7E]">Đã sử dụng</div>
               ) : (
                 <button
+                  type="button"
                   onClick={() => {
-                    navigator.clipboard.writeText(v.code);
+                    navigator.clipboard?.writeText(v.code).catch(() => {});
                     setCopied(v.code);
-                    setTimeout(() => setCopied(''), 1500);
+                    setTimeout(() => setCopied(''), 2000);
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#A64B3C] hover:underline cursor-pointer"
+                  className={`inline-flex items-center gap-1 text-xs font-medium cursor-pointer transition ${
+                    copied === v.code ? 'text-[#2D3A2E] font-semibold' : 'text-[#A64B3C] hover:underline'
+                  }`}
                 >
                   {copied === v.code ? (
                     <>
-                      <Check className="w-3.5 h-3.5" /> Đã sao chép
+                      <Check className="w-3.5 h-3.5" /> Đã sao chép!
                     </>
                   ) : (
                     <>

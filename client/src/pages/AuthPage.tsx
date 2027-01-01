@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
-  const { login, register, demoLogin } = useAuth();
+  const { login, register } = useAuth();
   const navigate = useNavigate();
 
   const [fullName, setFullName] = useState('');
@@ -19,28 +19,15 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
     setSubmitting(true);
     try {
       if (mode === 'login') {
-        await login(email, password);
+        const loggedUser = await login(email, password);
+        navigate(loggedUser.role === 'admin' ? '/admin/dashboard' : '/');
       } else {
         await register({ full_name: fullName, email, password, phone });
+        navigate('/');
       }
-      navigate('/');
     } catch (err: unknown) {
       const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
       setError(msg || 'Đã có lỗi xảy ra, vui lòng kiểm tra lại thông tin.');
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const handleDemo = async (role: 'customer' | 'admin') => {
-    setError('');
-    setSubmitting(true);
-    try {
-      await demoLogin(role);
-      navigate(role === 'admin' ? '/admin/dashboard' : '/');
-    } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      setError(msg || 'Không thể đăng nhập nhanh (hãy chạy npm run db:init và bật MySQL).');
     } finally {
       setSubmitting(false);
     }
@@ -57,31 +44,6 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
           <p className="text-xs text-[#666A60] font-light">
             Lưu sổ nhắc dịp đặc biệt, quản lý ví voucher và sử dụng không giới hạn tra cứu hoa qua ảnh.
           </p>
-        </div>
-
-        {/* 1-Click Demo Login */}
-        <div className="bg-[#F6F0E4] border border-[#E4D9C7] p-4 space-y-2.5">
-          <div className="text-[11px] uppercase tracking-wider font-semibold text-[#2D3A2E]">
-            Đăng nhập nhanh 1-click (Demo báo cáo)
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              disabled={submitting}
-              onClick={() => handleDemo('customer')}
-              className="px-3 py-2 bg-white border border-[#D8C8AE] text-xs font-medium text-[#2D3A2E] hover:bg-[#2D3A2E] hover:text-white transition cursor-pointer"
-            >
-              Khách hàng Demo
-            </button>
-            <button
-              type="button"
-              disabled={submitting}
-              onClick={() => handleDemo('admin')}
-              className="px-3 py-2 bg-white border border-[#B38844] text-xs font-medium text-[#6E501E] hover:bg-[#B38844] hover:text-white transition cursor-pointer"
-            >
-              Quản trị viên Demo
-            </button>
-          </div>
         </div>
 
         {error && (
@@ -122,7 +84,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="khachhang@saigonbloom.vn"
+              placeholder="ban@email.com"
               className="w-full px-3.5 py-2.5 bg-[#FBF7F0] border border-[#D8C8AE] text-sm focus:outline-none focus:border-[#2D3A2E]"
             />
           </div>

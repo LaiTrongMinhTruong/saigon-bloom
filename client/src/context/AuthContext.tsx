@@ -5,9 +5,8 @@ import type { User } from '../types';
 interface AuthContextValue {
   user: User | null;
   loading: boolean;
-  login: (email: string, password: string) => Promise<void>;
-  register: (payload: { full_name: string; email: string; password: string; phone?: string }) => Promise<void>;
-  demoLogin: (role: 'customer' | 'admin') => Promise<void>;
+  login: (email: string, password: string) => Promise<User>;
+  register: (payload: { full_name: string; email: string; password: string; phone?: string }) => Promise<User>;
   logout: () => void;
 }
 
@@ -37,18 +36,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const res = await api.post('/auth/login', { email, password });
     localStorage.setItem('sb_token', res.data.token);
     setUser(res.data.user);
+    return res.data.user as User;
   };
 
   const register = async (payload: { full_name: string; email: string; password: string; phone?: string }) => {
     const res = await api.post('/auth/register', payload);
     localStorage.setItem('sb_token', res.data.token);
     setUser(res.data.user);
-  };
-
-  const demoLogin = async (role: 'customer' | 'admin') => {
-    const res = await api.post('/auth/demo-login', { role });
-    localStorage.setItem('sb_token', res.data.token);
-    setUser(res.data.user);
+    return res.data.user as User;
   };
 
   const logout = () => {
@@ -57,7 +52,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, demoLogin, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );

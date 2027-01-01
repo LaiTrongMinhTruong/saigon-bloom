@@ -87,7 +87,9 @@ export function RemindersPage() {
           <p className="font-serif-display text-2xl text-[#2D3A2E]">
             Đăng nhập để lưu Sổ nhắc dịp riêng của bạn
           </p>
-          <p className="text-xs text-[#666A60]">Bạn có thể dùng nút Đăng nhập Khách hàng Demo (1 click) để xem sẵn 2 sự kiện mẫu.</p>
+          <p className="text-xs text-[#666A60]">
+            Đăng nhập để lưu sinh nhật, ngày kỷ niệm và nhận thư nhắc kèm mã ưu đãi đặt sớm từ SaigonBloom.
+          </p>
           <Link to="/login" className="inline-block px-6 py-3 rounded-full bg-[#2D3A2E] text-[#FBF7F0] text-sm font-medium">
             Đăng nhập ngay
           </Link>
@@ -239,7 +241,7 @@ export function RemindersPage() {
                       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#2D3A2E] text-xs font-medium text-[#2D3A2E] hover:bg-[#2D3A2E] hover:text-white transition cursor-pointer"
                     >
                       <Mail className="w-3.5 h-3.5" strokeWidth={1.5} />
-                      Mô phỏng Email nhắc trước 3 ngày
+                      Xem mẫu thư nhắc trước 3 ngày
                     </button>
                   </div>
                 </div>
